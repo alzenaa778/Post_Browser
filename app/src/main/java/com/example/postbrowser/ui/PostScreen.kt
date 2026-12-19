@@ -31,6 +31,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -57,7 +58,8 @@ fun PostRoute(viewModel: PostViewModel, onOpen: (Int) -> Unit) {
         onUserFilter = viewModel::onUserFilter,
         onRefresh = viewModel::refresh,
         onDelete = viewModel::delete,
-       onMessageShown = viewModel::onMessageShown, onOpen = onOpen
+        onMessageShown = viewModel::onMessageShown,
+        onOpen = onOpen
     )
 }
 
@@ -71,7 +73,8 @@ fun PostScreen(
     onUserFilter: (Int?) -> Unit,
     onRefresh: () -> Unit,
     onDelete: (Int) -> Unit,
-    onMessageShown: () -> Unit, onOpen: (Int) -> Unit
+    onMessageShown: () -> Unit,
+    onOpen: (Int) -> Unit
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -171,7 +174,11 @@ fun PostScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         items(state.posts, key = { it.id }) { post ->
-                            PostCard(post, onDelete = { onDelete(post.id) }, onOpen = { onOpen(post.id) })
+                            PostCard(
+                                post = post,
+                                onDelete = { onDelete(post.id) },
+                                onOpen = { onOpen(post.id) }
+                            )
                         }
                     }
                 }
@@ -183,7 +190,8 @@ fun PostScreen(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PostCard(post: Post, onDelete: () -> Unit, onOpen: () -> Unit) {
-        Card(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
+    Card(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
+        Row(
             Modifier.padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -216,7 +224,7 @@ private fun EmptyState(text: String, actionLabel: String?, onAction: () -> Unit)
     ) {
         Text(text, style = MaterialTheme.typography.bodyLarge)
         if (actionLabel != null) {
-            androidx.compose.material3.TextButton(onClick = onAction) { Text(actionLabel) }
+            TextButton(onClick = onAction) { Text(actionLabel) }
         }
     }
 }
