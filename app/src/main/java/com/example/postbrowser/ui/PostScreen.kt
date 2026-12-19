@@ -180,6 +180,7 @@ fun PostScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PostCard(post: Post, onDelete: () -> Unit, onOpen: () -> Unit) {
         Card(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
