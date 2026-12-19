@@ -45,7 +45,7 @@ import com.example.postbrowser.data.repository.Post
 
 /** Route: satu-satunya tempat yang tahu ViewModel. Screen hanya menerima state + callback. */
 @Composable
-fun PostRoute(viewModel: PostViewModel) {
+fun PostRoute(viewModel: PostViewModel, onOpen: (Int) -> Unit) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val query by viewModel.query.collectAsStateWithLifecycle()
 
@@ -57,7 +57,7 @@ fun PostRoute(viewModel: PostViewModel) {
         onUserFilter = viewModel::onUserFilter,
         onRefresh = viewModel::refresh,
         onDelete = viewModel::delete,
-        onMessageShown = viewModel::onMessageShown
+       onMessageShown = viewModel::onMessageShown, onOpen = onOpen
     )
 }
 
@@ -71,7 +71,7 @@ fun PostScreen(
     onUserFilter: (Int?) -> Unit,
     onRefresh: () -> Unit,
     onDelete: (Int) -> Unit,
-    onMessageShown: () -> Unit
+    onMessageShown: () -> Unit, onOpen: (Int) -> Unit
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -171,7 +171,7 @@ fun PostScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         items(state.posts, key = { it.id }) { post ->
-                            PostCard(post, onDelete = { onDelete(post.id) })
+                            PostCard(post, onDelete = { onDelete(post.id) }, onOpen = { onOpen(post.id) })
                         }
                     }
                 }
@@ -181,9 +181,8 @@ fun PostScreen(
 }
 
 @Composable
-private fun PostCard(post: Post, onDelete: () -> Unit) {
-    Card(Modifier.fillMaxWidth()) {
-        Row(
+private fun PostCard(post: Post, onDelete: () -> Unit, onOpen: () -> Unit) {
+        Card(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
             Modifier.padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
